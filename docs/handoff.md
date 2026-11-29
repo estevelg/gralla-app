@@ -23,7 +23,6 @@ verificat byte a byte).
   - Gener: la 2a veu, sobretot els compassos 20-22, perquè l'escaneig era de baixa resolució.
   - L'Ailalà: la 2a veu, compassos 11-14.
   - La presó del rei de França: el començament de les caselles 1a i 2a.
-  - L'hereu Riera: l'última nota de la 2a gralla és un Mi4 (així a la partitura), fora del registre de la gralla.
   - `tipus` només a 7 cançons; el fa servir el cercador.
 
 **Darrers canvis d'interfície (fase 1 del pla, feta)**
