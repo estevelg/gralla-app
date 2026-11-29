@@ -16,12 +16,14 @@ verificat byte a byte).
 
 **Repertori (14 cançons)**
 - Amb 2 veus: Polca d'ours, Ball de gegants de l'Empordà, El Gegant del Pi, Roseta de Gironella, Cercavila: El
-  circ, Cercavila: Vermut Barcelona, Gener, L'Ailalà (Mi-la-la).
-- D'una veu: La presó del rei de França, L'hereu Riera, Febrer, No volem ser, Passi-ho bé, Bella ciao.
+  circ, Cercavila: Vermut Barcelona, Gener, L'Ailalà (Mi-la-la), L'hereu Riera
+  (arr. Jordi Mestres, ball pla en 3/8; la repetició sona 5 vegades).
+- D'una veu: La presó del rei de França, Febrer, No volem ser, Passi-ho bé, Bella ciao.
 - **Pendents de revisar per l'Esteve:**
   - Gener: la 2a veu, sobretot els compassos 20-22, perquè l'escaneig era de baixa resolució.
   - L'Ailalà: la 2a veu, compassos 11-14.
   - La presó del rei de França: el començament de les caselles 1a i 2a.
+  - L'hereu Riera: l'última nota de la 2a gralla és un Mi4 (així a la partitura), fora del registre de la gralla.
   - `tipus` només a 7 cançons; el fa servir el cercador.
 
 **Darrers canvis d'interfície (fase 1 del pla, feta)**
