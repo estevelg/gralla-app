@@ -4,7 +4,7 @@ import { getFingering, inRange, SO_REAL, LOWEST, HIGHEST } from './fingerings.js
 import { fingeringSVG } from './fingering-svg.js';
 import { Player } from './player.js';
 import { buildMidi, downloadMidi } from './midi-export.js';
-import { loadCatalog, fetchPiece, renderCatalog, markSelected } from './library.js';
+import { loadCatalog, fetchPiece, renderCatalog, markSelected, fitMeta } from './library.js';
 import { iniciaAfinador } from './afinador.js';
 import { iniciaContacte } from './contacte.js';
 
@@ -146,6 +146,7 @@ async function initLibrary() {
     catalog = await loadCatalog();
     const filter = renderCatalog(els.llista, els.llistaBuida, catalog, (entry) => loadFromLibrary(entry));
     els.cerca.addEventListener('input', () => filter(els.cerca.value));
+    fitMeta(els.llista);
     alignWelcome();
     openFromHash();
   } catch (err) {
@@ -183,6 +184,7 @@ function showLibrary() {
   player.pause();
   document.body.classList.remove('amb-obra');
   resetBar();
+  fitMeta(els.llista); // al mòbil la llista estava amagada
   if (narrow.matches) window.scrollTo({ top: 0 });
 }
 
@@ -518,6 +520,7 @@ let lastWidth = els.partitura.clientWidth;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
+    fitMeta(els.llista);
     alignWelcome();
     if (els.partitura.clientWidth !== lastWidth) {
       lastWidth = els.partitura.clientWidth;

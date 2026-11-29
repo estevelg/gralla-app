@@ -56,9 +56,16 @@ export function renderCatalog(container, emptyEl, catalog, onPick) {
       a.dataset.id = entry.id;
       const voices = entryVoices(entry);
       const meta = [entry.notes, voices.length > 1 ? `${voices.length} veus` : ''].filter(Boolean).join(' · ');
+      // Versió curta («2 vs.») per si el títol és llarg i no hi cap tot en una línia (vegeu fitMeta).
+      const metaShort = [entry.notes, voices.length > 1 ? `${voices.length} vs.` : ''].filter(Boolean).join(' · ');
       a.innerHTML = `<span class="targeta-titol"></span>${meta ? '<span class="targeta-meta"></span>' : ''}`;
       a.querySelector('.targeta-titol').textContent = entry.titol;
-      if (meta) a.querySelector('.targeta-meta').textContent = meta;
+      if (meta) {
+        const el = a.querySelector('.targeta-meta');
+        el.textContent = meta;
+        el.dataset.llarg = meta;
+        el.dataset.curt = metaShort;
+      }
       a.addEventListener('click', (e) => {
         e.preventDefault();
         onPick(entry);
@@ -84,6 +91,16 @@ export function renderCatalog(container, emptyEl, catalog, onPick) {
     emptyEl.hidden = count > 0;
   }
   return filter;
+}
+
+// Si el títol i «2 veus» no caben en una línia, es mostra «2 vs.». Cal tornar-ho a mirar si canvia l'amplada.
+export function fitMeta(container) {
+  for (const el of container.querySelectorAll('.targeta-meta[data-curt]')) {
+    el.textContent = el.dataset.llarg;
+    const title = el.previousElementSibling;
+    if (!el.offsetParent || !title) continue; // llista amagada (al mòbil, amb una cançó oberta)
+    if (el.offsetTop > title.offsetTop + 4) el.textContent = el.dataset.curt;
+  }
 }
 
 export function markSelected(container, id) {
