@@ -153,7 +153,16 @@ export function creaVistaDinamica({ container, player, getShown }) {
     // Espai per al nom de la nota, l'etiqueta de la veu, els botons ◀ ▶ i els marges. En apaisat van al costat.
     const apaisat = window.matchMedia('(orientation: landscape) and (max-height: 500px)').matches;
     const reservat = apaisat ? 30 : 175;
-    const h = Math.max(apaisat ? 140 : 180, Math.min(window.innerHeight - barH - GAP - reservat, 640));
+    let h = Math.min(window.innerHeight - barH - GAP - reservat, 640);
+    if (!apaisat) {
+      // Amplada: la gralla gran va centrada a la seva columna, amb lloc a cada costat per a la nota següent
+      // (així no es desplaça). Amb dues veus al mòbil, això la fa una mica més petita.
+      const veus = Math.max(1, getShown().length);
+      const columna = (container.clientWidth - 16 - (veus - 1) * 28) / veus;
+      const costat = 2 * (container.querySelector('.din-seguent')?.offsetWidth || 46) + 16;
+      h = Math.min(h, ((columna - costat) * 156) / 40);
+    }
+    h = Math.max(apaisat ? 140 : 160, h);
     container.style.setProperty('--din-h', `${Math.round(h)}px`);
   }
 
