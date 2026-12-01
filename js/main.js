@@ -441,7 +441,7 @@ function highlight(ids) {
     entry.group?.classList.add('actiu');
     row ??= entry.row;
   }
-  followRow(row);
+  if (!dynamicOn) followRow(row); // a la vista dinàmica la partitura és amagada: la pàgina no s'ha de moure
   dinamica.actualitza();
 }
 
