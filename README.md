@@ -12,6 +12,10 @@ Web-app per a principiants de gralla seca: tries una cançó de la llibreria i
 - la nota que sona es ressalta i la vista la segueix amb antelació (sempre es veu la fila següent, per llegir endavant),
 - amb les dues veus juntes, la 2a es veu en vermell molt fosc,
 - a la barra es tria què es veu (caselles **Pentagrama**, **Notes** i **Digitació**, mínim una de marcada) i l'elecció es recorda,
+- **Vista dinàmica** (botó a la barra), per a qui no llegeix partitura: una gralla gran (dues, amb les dues veus)
+  que mostra la digitació de la nota que sona; els forats que canvien respecte de la nota anterior surten en vermell
+  (sòlid: tapa'l; contorn: destapa'l). Hi ha la nota següent en petit, un pols quan es repeteix la mateixa nota i
+  botons ◀ ▶ per avançar nota a nota (també dins les repeticions). Es recorda entre visites,
 - pots descarregar-la en **MIDI**,
 - hi ha un formulari de **Contacte** (només a l'allotjament amb PHP; a GitHub Pages es mostra un enllaç a aquest),
 - hi ha un **afinador de gralla** (botó «Afinador»): tries la nota (Sol greu, Do, Sol agut o qualsevol altra), actives el micròfon i una barra mostra la desviació en cents; és verda dins de ±10 cents,
@@ -103,6 +107,7 @@ límit de 3 missatges/hora i 5/dia per IP i de 20 al dia en total, i neteja de c
 | `js/fingerings.js` | Taula de digitacions (MIDI escrit → 7 forats) i notes on cal bufar més fort |
 | `js/fingering-svg.js` | Dibuix d'una digitació |
 | `js/musicxml.js` | Lectura de MusicXML, repeticions i caselles, D.S./D.C. al Fine, canvis de tempo, transposició |
+| `js/dinamica.js` | Vista dinàmica: gralla gran amb la digitació de la nota que sona i els canvis en vermell |
 | `js/render.js` | Pentagrama amb VexFlow + nom i digitació sota cada nota |
 | `js/player.js` | Reproducció amb Web Audio (smplr, sons General MIDI) |
 | `js/midi-export.js` | Exportació a fitxer MIDI |

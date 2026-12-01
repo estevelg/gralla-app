@@ -8,27 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=f1862f63">
-  <link rel="stylesheet" href="css/print.css?v=f1862f63" media="print">
+  <link rel="stylesheet" href="css/styles.css?v=2c988c44">
+  <link rel="stylesheet" href="css/print.css?v=2c988c44" media="print">
   <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.js"></script>
   <!-- importmap:inici -->
   <script type="importmap">
   {
     "imports": {
-      "./js/afinador.js": "./js/afinador.js?v=f1862f63",
-      "./js/contacte.js": "./js/contacte.js?v=f1862f63",
-      "./js/fingering-svg.js": "./js/fingering-svg.js?v=f1862f63",
-      "./js/fingerings.js": "./js/fingerings.js?v=f1862f63",
-      "./js/library.js": "./js/library.js?v=f1862f63",
-      "./js/midi-export.js": "./js/midi-export.js?v=f1862f63",
-      "./js/musicxml.js": "./js/musicxml.js?v=f1862f63",
-      "./js/player.js": "./js/player.js?v=f1862f63",
-      "./js/render.js": "./js/render.js?v=f1862f63"
+      "./js/afinador.js": "./js/afinador.js?v=2c988c44",
+      "./js/contacte.js": "./js/contacte.js?v=2c988c44",
+      "./js/dinamica.js": "./js/dinamica.js?v=2c988c44",
+      "./js/fingering-svg.js": "./js/fingering-svg.js?v=2c988c44",
+      "./js/fingerings.js": "./js/fingerings.js?v=2c988c44",
+      "./js/library.js": "./js/library.js?v=2c988c44",
+      "./js/midi-export.js": "./js/midi-export.js?v=2c988c44",
+      "./js/musicxml.js": "./js/musicxml.js?v=2c988c44",
+      "./js/player.js": "./js/player.js?v=2c988c44",
+      "./js/render.js": "./js/render.js?v=2c988c44"
     }
   }
   </script>
   <!-- importmap:fi -->
-  <script type="module" src="js/main.js?v=f1862f63"></script>
+  <script type="module" src="js/main.js?v=2c988c44"></script>
 </head>
 <body>
   <header class="capcalera">
@@ -76,6 +77,10 @@
             <h2 id="titol"></h2>
             <span class="estat" id="estat" aria-live="polite"></span>
           </div>
+          <button type="button" class="boto-text boto-dinamica" id="vista-dinamica" aria-pressed="false" title="Vista dinàmica: una gralla gran amb la digitació de cada nota, per a qui no llegeix partitura">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 2.5h4M12 2.5v3"/><rect x="8.5" y="5.5" width="7" height="13" rx="3"/><path d="M8.5 17.5l-2 4h11l-2-4"/><circle cx="12" cy="9" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/><circle cx="12" cy="15" r=".9" fill="currentColor"/></svg>
+            <span class="llarg">Vista dinàmica</span><span class="curt">Dinàmica</span>
+          </button>
           <button type="button" class="boto-text mes-boto" id="mes-boto" aria-expanded="false" aria-controls="mes-opcions">
             <span>Opcions</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -135,6 +140,14 @@
       </details>
 
       <div class="partitura" id="partitura"><div class="partitura-dins" id="partitura-dins"></div></div>
+      <!-- Vista dinàmica (js/dinamica.js): una gralla gran per veu, que canvia amb cada nota. -->
+      <div class="dinamica" id="dinamica" hidden>
+        <div class="din-gralles" aria-live="polite"></div>
+        <div class="din-passos">
+          <button type="button" class="boto-text" data-pas="-1" aria-label="Nota anterior">◀ Anterior</button>
+          <button type="button" class="boto-text" data-pas="1" aria-label="Nota següent">Següent ▶</button>
+        </div>
+      </div>
       <p class="pista">Toca una nota o la seva digitació per escoltar-la i començar a reproduir des d'allà.</p>
     </section>
 

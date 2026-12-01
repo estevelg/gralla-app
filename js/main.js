@@ -6,6 +6,7 @@ import { Player } from './player.js';
 import { buildMidi, downloadMidi } from './midi-export.js';
 import { loadCatalog, fetchPiece, renderCatalog, markSelected, fitMeta } from './library.js';
 import { iniciaAfinador } from './afinador.js';
+import { creaVistaDinamica } from './dinamica.js';
 import { iniciaContacte } from './contacte.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -41,8 +42,14 @@ const els = {
   mesBoto: $('#mes-boto'),
   mesOpcions: $('#mes-opcions'),
   reproductor: $('#reproductor'),
+  dinamica: $('#dinamica'),
+  vistaDinamica: $('#vista-dinamica'),
   benvinguda: $('#benvinguda'),
 };
+
+// En recarregar, el navegador restauraria l'scroll anterior per sobre del que posem nosaltres (p. ex. la vista dinàmica
+// alineada sota la barra): la posició la decideix l'app.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 // Pantalles estretes o baixes (mòbil, tauleta vertical, mòbil apaisat): la llibreria i la cançó són dues
 // vistes separades. Han de coincidir amb les consultes de css/styles.css.
@@ -65,6 +72,8 @@ const player = new Player({
   },
   onStatus: (text) => { els.estat.textContent = text || ''; }, // sota el títol, només avisos (càrrega del so)
 });
+
+const dinamica = creaVistaDinamica({ container: els.dinamica, player, getShown: () => shown });
 
 const baseTempo = () => shown[0].score.tempo;
 
@@ -174,7 +183,8 @@ function setPiece(p, voice = 0, { scroll = true } = {}) {
   resetBar();
   buildVoiceSelector();
   applyTransposition(0);
-  if (narrow.matches) window.scrollTo({ top: 0 }); // vista pròpia: es comença per dalt
+  if (dynamicOn) requestAnimationFrame(() => dinamica.alinea()); // la gralla gran, sencera sota la barra
+  else if (narrow.matches) window.scrollTo({ top: 0 }); // vista pròpia: es comença per dalt
   else if (scroll) els.obra.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -325,6 +335,7 @@ function applyTransposition(semitones) {
   const voices = selection === 'totes' ? piece.voices : [piece.voices[selection] ?? piece.voices[0]];
   shown = voices.map(({ nom, score }) => ({ nom, score: transposeScore(score, semitones) }));
   player.setScore(shown.map((v) => v.score), SO_REAL);
+  dinamica.reinicia();
   els.titol.textContent = piece.title || 'Partitura';
   showTempo();
   draw();
@@ -364,6 +375,10 @@ els.midaMes.addEventListener('click', () => changeZoom(1));
 
 function draw() {
   if (!shown.length) return;
+  if (dynamicOn) { // la partitura no es veu: només cal ajustar la gralla gran
+    dinamica.recalculaMida();
+    return;
+  }
   active = [];
   const zoom = currentZoom();
   els.dins.style.zoom = zoom;
@@ -427,6 +442,7 @@ function highlight(ids) {
     row ??= entry.row;
   }
   followRow(row);
+  dinamica.actualitza();
 }
 
 // Durant la reproducció, la vista es desplaça amb antelació: sempre es veu la fila que sona i, a sota,
@@ -522,6 +538,7 @@ window.addEventListener('resize', () => {
   resizeTimer = setTimeout(() => {
     fitMeta(els.llista);
     alignWelcome();
+    dinamica.recalculaMida();
     if (els.partitura.clientWidth !== lastWidth) {
       lastWidth = els.partitura.clientWidth;
       draw();
@@ -548,6 +565,7 @@ function setBar(folded, open) {
 function resetBar() { setBar(false, false); }
 
 function onScrollBar() {
+  if (dynamicOn) return; // a la vista dinàmica la barra no es plega
   if (!narrow.matches || landscape.matches || !document.body.classList.contains('amb-obra')) return;
   const start = els.obra.getBoundingClientRect().top + window.scrollY; // on comença la cançó a la pàgina
   const y = window.scrollY;
@@ -586,6 +604,30 @@ for (const mq of [narrow, landscape]) {
     draw();
   });
 }
+
+// ---------- Vista dinàmica ----------
+
+// Botó «Vista dinàmica»: canvia la partitura per una gralla gran (js/dinamica.js). Es recorda entre visites.
+const DYN_KEY = 'gralla-dinamica';
+let dynamicOn = false;
+try { dynamicOn = localStorage.getItem(DYN_KEY) === '1'; } catch { /* sense emmagatzematge */ }
+
+function setDynamic(on) {
+  dynamicOn = on;
+  document.body.classList.toggle('dinamica-activa', on);
+  els.dinamica.hidden = !on;
+  els.vistaDinamica.setAttribute('aria-pressed', String(on));
+  try { localStorage.setItem(DYN_KEY, on ? '1' : '0'); } catch { /* no es pot desar */ }
+  resetBar();
+  if (on) {
+    dinamica.reinicia();
+    if (document.body.classList.contains('amb-obra')) requestAnimationFrame(() => dinamica.alinea());
+  } else {
+    draw();
+  }
+}
+els.vistaDinamica.addEventListener('click', () => setDynamic(!dynamicOn));
+setDynamic(dynamicOn);
 
 // La llegenda de la digitació, oberta a l'ordinador i plegada al mòbil (on l'espai és més valuós).
 els.llegenda.open = !narrow.matches;

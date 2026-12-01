@@ -247,6 +247,17 @@ export class Player {
     else this.onState?.('paused');
   }
 
+  // Va a un moment concret (en negres des de l'inici, comptant repeticions): per avançar nota a nota.
+  seekToQ(q) {
+    const wasPlaying = this.state === 'playing';
+    if (wasPlaying) this.halt();
+    this.state = 'paused';
+    this.positionQ = Math.max(0, q);
+    this.updateMark();
+    if (wasPlaying) this.play(this.positionQ);
+    else this.onState?.('paused');
+  }
+
   // Toca una sola nota (en so real) per escoltar-la.
   async previewNote(midi, seconds = 0.8) {
     const inst = await this.ensureAudio();

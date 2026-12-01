@@ -663,6 +663,58 @@ input[type="number"] { width: 4.5em; }
   select, .boto-text { padding: 4px 8px; }
 }
 
+/* ---------- Vista dinàmica (js/dinamica.js) ---------- */
+.boto-dinamica { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+.boto-dinamica svg { width: 18px; height: 18px; flex: none; }
+.boto-dinamica .curt { display: none; }
+.boto-dinamica[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* Amb la vista dinàmica, ni partitura ni les opcions que només afecten la partitura. */
+body.dinamica-activa #partitura,
+body.dinamica-activa .pista,
+body.dinamica-activa #vista,
+body.dinamica-activa .mida { display: none !important; }
+
+.dinamica {
+  --din-h: 420px;   /* alçada de la gralla gran: la calcula js/dinamica.js segons l'espai que queda */
+  padding: 10px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.din-gralles { display: flex; justify-content: center; gap: 12px 28px; }
+.din-veu { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.din-etiqueta {
+  color: var(--ink-soft);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.din-cap { display: flex; align-items: center; gap: 8px; min-height: 2.8rem; }
+.din-nom { font-size: clamp(1.7rem, 7vw, 2.6rem); font-weight: 800; line-height: 1.1; }
+.din-cos { display: flex; align-items: flex-end; gap: 8px; }
+.digitacio-gran { display: block; height: var(--din-h); width: auto; }
+.digitacio-gran.apagada { opacity: .3; }
+.f-broquet { fill: var(--ink-soft); }
+/* Forats que canvien respecte de la nota anterior: vermell sòlid = tapa'l, contorn vermell = destapa'l. */
+.digitacio-gran .f-tancat.f-tapa { fill: var(--accent); stroke: var(--accent); }
+.digitacio-gran .f-obert.f-destapa { fill: var(--surface); stroke: var(--accent); stroke-width: 2.6; }
+.din-seguent { display: flex; flex-direction: column; align-items: center; gap: 2px; padding-bottom: 6px; opacity: .8; }
+.din-despres { color: var(--ink-soft); font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.din-nom-petit { font-size: .85rem; font-weight: 800; }
+.din-petita .digitacio { display: block; width: 24px; height: auto; }
+/* Pols: nota nova amb la mateixa digitació (cap forat no canvia). */
+.din-veu.pols .din-gran, .din-veu.pols .din-nom { animation: din-pols .32s ease-out; }
+@keyframes din-pols {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+.din-passos { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
+.din-passos .boto-text { min-width: 128px; padding: 9px 16px; font-size: 1rem; }
+.din-passos .boto-text:disabled { opacity: .35; cursor: default; }
+.din-passos .boto-text:disabled:hover { border-color: var(--line); color: var(--ink); }
+
 /* ---------- Disposició: barra lateral (ordinador) o dues vistes (mòbil) ---------- */
 @media (min-width: 900px) and (min-height: 501px) {
   .amplada { max-width: 1440px; }
@@ -720,7 +772,13 @@ input[type="number"] { width: 4.5em; }
   /* Repeteix · So · MIDI i, a sota, A−/A+ · Imprimeix: dues files ordenades, amb els extrems alineats. */
   .opcions-so, .mida-imprimeix { display: flex; flex: 1 1 100%; align-items: center; justify-content: space-between; gap: 8px; }
   .opcions-so .check, .opcions-so select, .opcions-so .boto-text, .mida-imprimeix .boto-text, .mida button { height: 30px; padding-top: 0; padding-bottom: 0; }
-  .mes-boto { margin-left: auto; padding-top: 4px; padding-bottom: 4px; }
+  .mes-boto { margin-left: 0; padding-top: 4px; padding-bottom: 4px; }
+  .boto-dinamica { padding-top: 4px; padding-bottom: 4px; }
+  .boto-dinamica .llarg { display: none; }
+  .boto-dinamica .curt { display: inline; }
+  .reproductor.plegat .boto-dinamica span { display: none; } /* plegada, només la icona: hi ha d'haver lloc per a «Opcions» */
+  body.amb-obra.dinamica-activa .capcalera { display: none; }
+  body.amb-obra.dinamica-activa main.amplada { padding-top: 8px; }
 
   /* Plegada en baixar: només botons, títol i veus; «Opcions» la torna a desplegar. Sense «ancoratge» de
      l'scroll: si no, en canviar l'alçada de la barra el navegador mou la pàgina i es plegaria i desplegaria sola. */
@@ -745,7 +803,14 @@ input[type="number"] { width: 4.5em; }
   .titol-obra h2 { font-size: 1rem; }
   .estat { font-size: .8rem; }
   .veus { order: 5; flex: 0 0 auto; }
-  .reproductor .mes-boto { order: 6; display: inline-flex; margin-left: 0; }
+  .boto-dinamica { order: 6; margin-left: 0; }
+  .reproductor .mes-boto { order: 7; display: inline-flex; margin-left: 0; }
+  /* Poca alçada: el nom de la nota al costat de la gralla, i els botons ◀ ▶ a un costat. */
+  .dinamica { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 8px; }
+  .din-veu { flex-direction: row; gap: 10px; }
+  .din-cap { flex-direction: column; min-height: 0; }
+  .din-passos { flex-direction: column; margin-top: 0; }
+  .din-passos .boto-text { min-width: 110px; }
   .mes-opcions {
     display: none;
     position: absolute;

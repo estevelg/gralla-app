@@ -37,6 +37,8 @@ verificat byte a byte).
   - ♩ = 120 va al costat de la velocitat.
 - Mòbil apaisat (alçada ≤ 500 px): sense capçalera, barra d'una fila i les opcions en un panell flotant.
 - Opcions avançades (transposar): només amb una cançó oberta.
+- Vista dinàmica (`js/dinamica.js`, botó «Vista dinàmica» / «Dinàmica» a la barra): gralla gran amb els canvis de
+  forats en vermell, nota següent, pols en nota repetida i ◀ ▶ nota a nota. Es recorda (`gralla-dinamica`).
 - Tret expressament: exercicis, nivell de dificultat, carregar un MusicXML propi, filtres per tipus i
   l'atribució a la gralla Bessó.
 
