@@ -14,7 +14,7 @@ nadala nova i la icona encara s'han de pujar amb `./crea-zip.sh`).
   contra els fitxers del repositori.
 - Claude **no** té accés al Chrome de l'Esteve des del núvol.
 
-**Repertori (17 cançons)**
+**Repertori (19 cançons)**
 - Amb 2 veus: Polca d'ours, Ball de gegants de l'Empordà, El Gegant del Pi, Roseta de Gironella, Cercavila: El
   circ, Cercavila: Vermut Barcelona, Gener, L'Ailalà (Mi-la-la), L'hereu Riera
   (arr. Jordi Mestres, ball pla en 3/8; la repetició sona 5 vegades).
@@ -25,6 +25,9 @@ nadala nova i la icona encara s'han de pujar amb `./crea-zip.sh`).
   repetició amb caselles 1a i 2a).
   Adeste Fideles (2 veus, Do major, 4/4 amb anacrusi, «Moderato» = ♩ 96 posat per nosaltres; repetició del
   compàs 9 al 20). A la 2a veu els dos Fa♯4 originals (compassos 5 i 11) són La4.
+  Pastorets de la muntanya (2 veus, arr. Marcel Casellas, 6/8 amb anacrusi de 2/8, ♩ = 120 tal com diu la
+  partitura; sense el timbal). A la 2a veu, Fa♯4 → La4 (compassos 8, 12, 21 i 25) i Mi4 → Sol4 (21 i 25).
+  El Trineu (Jingle Bells) (1 veu, adap. Andreu Cano, sense el piano, ♩ = 120 posat per nosaltres).
 - D'una veu: La presó del rei de França, Febrer, No volem ser, Passi-ho bé, Bella ciao.
 - **Pendents de revisar per l'Esteve:**
   - Adeste Fideles: escaneig dolent. Segur: la 1a veu. Més dubtós: la 2a, sobretot el compàs 19 (Sol5 amb
