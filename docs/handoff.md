@@ -14,15 +14,19 @@ nadala nova i la icona encara s'han de pujar amb `./crea-zip.sh`).
   contra els fitxers del repositori.
 - Claude **no** té accés al Chrome de l'Esteve des del núvol.
 
-**Repertori (15 cançons)**
+**Repertori (16 cançons)**
 - Amb 2 veus: Polca d'ours, Ball de gegants de l'Empordà, El Gegant del Pi, Roseta de Gironella, Cercavila: El
   circ, Cercavila: Vermut Barcelona, Gener, L'Ailalà (Mi-la-la), L'hereu Riera
   (arr. Jordi Mestres, ball pla en 3/8; la repetició sona 5 vegades).
 - Nadales (`tipus: nadala`, `icona: 🎄`): El noi de la Mare (2 veus, ♩ = 84, tempo posat per nosaltres). La 2a
   veu té Sol4 en lloc dels Fa♯4 originals (compassos 11 i 15, fora del registre); no hi ha el «D.C.» de
   l'original (el reproductor només suporta «D.C. al Fine»).
+  Fum, fum, fum! (1a veu, arr. Daniel Carbonell, ♩ = 100 posat per nosaltres, 2/4 amb un compàs de 3/4,
+  repetició amb caselles 1a i 2a).
 - D'una veu: La presó del rei de França, Febrer, No volem ser, Passi-ho bé, Bella ciao.
 - **Pendents de revisar per l'Esteve:**
+  - Fum, fum, fum!: escaneig de molt baixa resolució; compassos 8 i 17 (les dues semicorxeres, transcrites
+    Do-Do), 12 (Mi-Fa) i les alteracions (tots els Do♯).
   - Gener: la 2a veu, sobretot els compassos 20-22, perquè l'escaneig era de baixa resolució.
   - L'Ailalà: la 2a veu, compassos 11-14.
   - La presó del rei de França: el començament de les caselles 1a i 2a.
