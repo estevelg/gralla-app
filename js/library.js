@@ -58,6 +58,13 @@ export function renderCatalog(container, emptyEl, catalog, onPick) {
       const meta = [entry.notes, voices.length > 1 ? `${voices.length} veus` : ''].filter(Boolean).join(' · ');
       a.innerHTML = `<span class="targeta-titol"></span>${meta ? '<span class="targeta-meta"></span>' : ''}`;
       a.querySelector('.targeta-titol').textContent = entry.titol;
+      if (entry.icona) { // icona abans del nom (p. ex. 🎄 a les nadales)
+        const ic = document.createElement('span');
+        ic.className = 'icona-titol';
+        ic.setAttribute('aria-hidden', 'true');
+        ic.textContent = entry.icona;
+        a.querySelector('.targeta-titol').prepend(ic);
+      }
       if (meta) a.querySelector('.targeta-meta').textContent = meta;
       a.addEventListener('click', (e) => {
         e.preventDefault();

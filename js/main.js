@@ -104,7 +104,7 @@ async function loadFromLibrary(entry, { scroll = true, voice = 0 } = {}) {
     currentEntry = entry;
     if (location.hash !== hashFor(entry, voice)) history.replaceState(null, '', hashFor(entry, voice));
     markSelected(els.llista, entry.id);
-    setPiece({ title: entry.titol, voices }, voice, { scroll });
+    setPiece({ title: entry.titol, icon: entry.icona, voices }, voice, { scroll });
   } catch (err) {
     console.error(err);
     showError(err.message);
@@ -324,6 +324,13 @@ function applyTransposition(semitones) {
   shown = voices.map(({ nom, score }) => ({ nom, score: transposeScore(score, semitones) }));
   player.setScore(shown.map((v) => v.score), SO_REAL);
   els.titol.textContent = piece.title || 'Partitura';
+  if (piece.icon) {
+    const ic = document.createElement('span');
+    ic.className = 'icona-titol';
+    ic.setAttribute('aria-hidden', 'true');
+    ic.textContent = piece.icon;
+    els.titol.prepend(ic);
+  }
   showTempo();
   draw();
   checkRange();

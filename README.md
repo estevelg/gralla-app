@@ -34,6 +34,7 @@ i obre <http://localhost:8765>.
 Les cançons són a `partitures/`: un fitxer `.musicxml` per veu i el catàleg `partitures/index.json`.
 
 `tipus` és opcional (un text o una llista) i el troba el cercador.
+`icona` és opcional (un emoji, p. ex. 🎄 a les nadales): es veu abans del nom a la llista i al títol de la cançó.
 `notes` es mostra a la dreta del títol a la llista (autor, origen…).
 
 Cançó d'una sola veu:

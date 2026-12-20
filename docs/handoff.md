@@ -2,8 +2,8 @@
 
 Resum per continuar en una conversa nova. Actualitza'l quan canviï l'estat.
 
-**Estat a 23-11-2026** (darrer commit a `main`: `685f94d`, també publicat a estevelopez.com/gralla-app i
-verificat byte a byte).
+**Estat a 20-12-2026** (el 23-11 estava publicat a estevelopez.com/gralla-app, verificat byte a byte; la
+nadala nova i la icona encara s'han de pujar amb `./crea-zip.sh`).
 
 **Publicació**
 - GitHub Pages (`main`): https://estevelg.github.io/gralla-app/
@@ -14,9 +14,12 @@ verificat byte a byte).
   contra els fitxers del repositori.
 - Claude **no** té accés al Chrome de l'Esteve des del núvol.
 
-**Repertori (14 cançons)**
+**Repertori (15 cançons)**
 - Amb 2 veus: Polca d'ours, Ball de gegants de l'Empordà, El Gegant del Pi, Roseta de Gironella, Cercavila: El
   circ, Cercavila: Vermut Barcelona, Gener, L'Ailalà (Mi-la-la).
+- Nadales (`tipus: nadala`, `icona: 🎄`): El noi de la Mare (2 veus, ♩ = 84, tempo posat per nosaltres). La 2a
+  veu té Sol4 en lloc dels Fa♯4 originals (compassos 11 i 15, fora del registre); no hi ha el «D.C.» de
+  l'original (el reproductor només suporta «D.C. al Fine»).
 - D'una veu: La presó del rei de França, L'hereu Riera, Febrer, No volem ser, Passi-ho bé, Bella ciao.
 - **Pendents de revisar per l'Esteve:**
   - Gener: la 2a veu, sobretot els compassos 20-22, perquè l'escaneig era de baixa resolució.
