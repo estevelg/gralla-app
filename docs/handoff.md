@@ -16,11 +16,12 @@ nadala nova i la icona encara s'han de pujar amb `./crea-zip.sh`).
 
 **Repertori (15 cançons)**
 - Amb 2 veus: Polca d'ours, Ball de gegants de l'Empordà, El Gegant del Pi, Roseta de Gironella, Cercavila: El
-  circ, Cercavila: Vermut Barcelona, Gener, L'Ailalà (Mi-la-la).
+  circ, Cercavila: Vermut Barcelona, Gener, L'Ailalà (Mi-la-la), L'hereu Riera
+  (arr. Jordi Mestres, ball pla en 3/8; la repetició sona 5 vegades).
 - Nadales (`tipus: nadala`, `icona: 🎄`): El noi de la Mare (2 veus, ♩ = 84, tempo posat per nosaltres). La 2a
   veu té Sol4 en lloc dels Fa♯4 originals (compassos 11 i 15, fora del registre); no hi ha el «D.C.» de
   l'original (el reproductor només suporta «D.C. al Fine»).
-- D'una veu: La presó del rei de França, L'hereu Riera, Febrer, No volem ser, Passi-ho bé, Bella ciao.
+- D'una veu: La presó del rei de França, Febrer, No volem ser, Passi-ho bé, Bella ciao.
 - **Pendents de revisar per l'Esteve:**
   - Gener: la 2a veu, sobretot els compassos 20-22, perquè l'escaneig era de baixa resolució.
   - L'Ailalà: la 2a veu, compassos 11-14.
@@ -39,6 +40,8 @@ nadala nova i la icona encara s'han de pujar amb `./crea-zip.sh`).
   - ♩ = 120 va al costat de la velocitat.
 - Mòbil apaisat (alçada ≤ 500 px): sense capçalera, barra d'una fila i les opcions en un panell flotant.
 - Opcions avançades (transposar): només amb una cançó oberta.
+- Vista dinàmica (`js/dinamica.js`, botó «Vista dinàmica» / «Dinàmica» a la barra): gralla gran amb els canvis de
+  forats en vermell, nota següent, pols en nota repetida i ◀ ▶ nota a nota. Es recorda (`gralla-dinamica`).
 - Tret expressament: exercicis, nivell de dificultat, carregar un MusicXML propi, filtres per tipus i
   l'atribució a la gralla Bessó.
 
