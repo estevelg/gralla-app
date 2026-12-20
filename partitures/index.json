@@ -14,5 +14,6 @@
   {"id": "passi-ho-be", "titol": "Passi-ho bé", "fitxer": "passi-ho-be.musicxml", "categoria": "Repertori", "tipus": "marxa"},
   {"id": "bella-ciao", "titol": "Bella ciao", "fitxer": "bella-ciao.musicxml", "categoria": "Repertori"},
   {"id": "noi-de-la-mare", "titol": "El noi de la Mare", "icona": "🎄", "categoria": "Repertori", "tipus": "nadala", "fitxer": "noi-de-la-mare.musicxml", "veus": [{"nom": "1a gralla", "fitxer": "noi-de-la-mare.musicxml"}, {"nom": "2a gralla", "fitxer": "noi-de-la-mare-2a-gralla.musicxml", "id": "noi-de-la-mare-2a-gralla"}]},
-  {"id": "fum-fum-fum", "titol": "Fum, fum, fum!", "icona": "🎄", "categoria": "Repertori", "tipus": "nadala", "notes": "Arr. Daniel Carbonell", "fitxer": "fum-fum-fum.musicxml"}
+  {"id": "fum-fum-fum", "titol": "Fum, fum, fum!", "icona": "🎄", "categoria": "Repertori", "tipus": "nadala", "notes": "Arr. Daniel Carbonell", "fitxer": "fum-fum-fum.musicxml"},
+  {"id": "adeste-fideles", "titol": "Adeste Fideles", "icona": "🎄", "categoria": "Repertori", "tipus": "nadala", "fitxer": "adeste-fideles.musicxml", "veus": [{"nom": "1a gralla", "fitxer": "adeste-fideles.musicxml"}, {"nom": "2a gralla", "fitxer": "adeste-fideles-2a-gralla.musicxml", "id": "adeste-fideles-2a-gralla"}]}
 ]

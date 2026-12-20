@@ -14,7 +14,7 @@ nadala nova i la icona encara s'han de pujar amb `./crea-zip.sh`).
   contra els fitxers del repositori.
 - Claude **no** té accés al Chrome de l'Esteve des del núvol.
 
-**Repertori (16 cançons)**
+**Repertori (17 cançons)**
 - Amb 2 veus: Polca d'ours, Ball de gegants de l'Empordà, El Gegant del Pi, Roseta de Gironella, Cercavila: El
   circ, Cercavila: Vermut Barcelona, Gener, L'Ailalà (Mi-la-la), L'hereu Riera
   (arr. Jordi Mestres, ball pla en 3/8; la repetició sona 5 vegades).
@@ -23,8 +23,12 @@ nadala nova i la icona encara s'han de pujar amb `./crea-zip.sh`).
   l'original (el reproductor només suporta «D.C. al Fine»).
   Fum, fum, fum! (1a veu, arr. Daniel Carbonell, ♩ = 100 posat per nosaltres, 2/4 amb un compàs de 3/4,
   repetició amb caselles 1a i 2a).
+  Adeste Fideles (2 veus, Do major, 4/4 amb anacrusi, «Moderato» = ♩ 96 posat per nosaltres; repetició del
+  compàs 9 al 20). A la 2a veu els dos Fa♯4 originals (compassos 5 i 11) són La4.
 - D'una veu: La presó del rei de França, Febrer, No volem ser, Passi-ho bé, Bella ciao.
 - **Pendents de revisar per l'Esteve:**
+  - Adeste Fideles: escaneig dolent. Segur: la 1a veu. Més dubtós: la 2a, sobretot el compàs 19 (Sol5 amb
+    punt) i el 6 (les dues corxeres finals).
   - Fum, fum, fum!: escaneig de molt baixa resolució; compassos 8 i 17 (les dues semicorxeres, transcrites
     Do-Do), 12 (Mi-Fa) i les alteracions (tots els Do♯).
   - Gener: la 2a veu, sobretot els compassos 20-22, perquè l'escaneig era de baixa resolució.
